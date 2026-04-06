@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AeroSend</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-grid"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-logo logo-image-box">
+            <img src="/logo.png" alt="AeroSend Logo">
+        </div>
+        <span>AeroSend</span>
+    </div>
+
+    <nav class="topnav">
+        <a href="#how">How it works</a>
+        <a href="#speed">Speed</a>
+        <a href="#security">Security</a>
+        <a href="#transfer-app">Transfer</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="hero-left">
+            <span class="eyebrow">Large file transfers, reimagined</span>
+            <h1>Send huge files with a faster, cleaner, smarter flow.</h1>
+            <p class="hero-text">
+                AeroSend helps you upload, protect, and share files with access codes,
+                public links, passwords, download limits, and expiry controls —
+                all in a premium transfer experience built to feel instant.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#transfer-app" class="btn btn-primary">Start transfer</a>
+                <a href="#how" class="btn btn-secondary">See how it works</a>
+            </div>
+
+            <div class="hero-mini-stats">
+                <div class="mini-stat">
+                    <strong>10 GB</strong>
+                    <span>Future-ready large transfers</span>
+                </div>
+                <div class="mini-stat">
+                    <strong>Private</strong>
+                    <span>Password, expiry, and limits</span>
+                </div>
+                <div class="mini-stat">
+                    <strong>Fast</strong>
+                    <span>Progress-first UX and quick sharing</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-panel-shell">
+                <div class="panel-glow"></div>
+
+                <section id="transfer-app" class="transfer-panel">
+                    <div class="panel-top">
+                        <div class="panel-badge">
+                            <span class="dot"></span>
+                            Live transfer panel
+                        </div>
+
+                        <div class="panel-tabs">
+                            <button class="tab-btn active" data-tab="uploadTab" type="button">Upload</button>
+                            <button class="tab-btn" data-tab="downloadTab" type="button">Download</button>
+                            <button class="tab-btn" data-tab="infoTab" type="button">Info</button>
+                        </div>
+                    </div>
+
+                    <!-- Upload Tab -->
+                    <div id="uploadTab" class="tab-content active">
+                        <div class="panel-card panel-card-main">
+                            <div class="card-head">
+                                <div>
+                                    <h2>Upload file</h2>
+                                    <p>Share with a code or public link in seconds.</p>
+                                </div>
+                                <div class="status-chip">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    Fast handoff
+                                </div>
+                            </div>
+
+                            <form id="uploadForm" enctype="multipart/form-data" class="stack-form">
+                                <div id="dropArea" class="drop-zone">
+                                    <input type="file" name="file" required hidden>
+
+                                    <div class="drop-zone-icon logo-drop-icon">
+                                        <img src="/logo.png" alt="Upload Logo">
+                                    </div>
+
+                                    <p class="drop-title">Drag &amp; drop your file</p>
+                                    <p class="drop-subtitle">or click to browse from your device</p>
+                                    <p id="fileNamePreview" class="file-name">No file selected</p>
+                                </div>
+
+                                <div class="inline-fields">
+                                    <input type="text"
+                                           name="password"
+                                           id="passwordInput"
+                                           placeholder="Optional password">
+
+                                    <select name="maxDownloads" id="maxDownloadsSelect">
+                                        <option value="1">Single Download</option>
+                                        <option value="3">Max 3 Downloads</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary full-btn">
+                                    Upload now
+                                </button>
+                            </form>
+                        </div>
+
+                        <div id="progressSection" class="panel-card" style="display:none;">
+                            <div class="card-head compact-head">
+                                <div>
+                                    <h3>Uploading</h3>
+                                    <p>Transfer in progress</p>
+                                </div>
+                                <span id="progressText" class="progress-pill">0%</span>
+                            </div>
+
+                            <div class="progress-track">
+                                <div id="progressBar" class="progress-fill"></div>
+                            </div>
+
+                            <p id="progressSize" class="progress-size">0 MB / 0 MB</p>
+                        </div>
+
+                        <div id="resultBox" class="panel-card result-card" style="display:none;"></div>
+                    </div>
+
+                    <!-- Download Tab -->
+                    <div id="downloadTab" class="tab-content">
+                        <div class="panel-card">
+                            <div class="card-head">
+                                <div>
+                                    <h2>Download file</h2>
+                                    <p>Use a code and optional password to access the transfer.</p>
+                                </div>
+                            </div>
+
+                            <form onsubmit="event.preventDefault(); goToDownload();" class="stack-form">
+                                <input type="text"
+                                       id="downloadCode"
+                                       placeholder="Enter transfer code"
+                                       required>
+
+                                <input type="password"
+                                       id="downloadPassword"
+                                       placeholder="Password (if any)">
+
+                                <button type="submit" class="btn btn-primary full-btn">
+                                    Download
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Info Tab -->
+                    <div id="infoTab" class="tab-content">
+                        <div class="panel-card">
+                            <div class="card-head">
+                                <div>
+                                    <h2>Check file info</h2>
+                                    <p>View transfer details using the generated code.</p>
+                                </div>
+                            </div>
+
+                            <form onsubmit="event.preventDefault(); goToInfo();" class="stack-form">
+                                <input type="text"
+                                       id="infoCode"
+                                       placeholder="Enter transfer code"
+                                       required>
+
+                                <button type="submit" class="btn btn-primary full-btn">
+                                    Check info
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+        <div class="trust-item">
+            <i class="fa-solid fa-hard-drive"></i>
+            <span>Built for large files up to 10 GB</span>
+        </div>
+        <div class="trust-item">
+            <i class="fa-solid fa-lock"></i>
+            <span>Password protected downloads</span>
+        </div>
+        <div class="trust-item">
+            <i class="fa-solid fa-link"></i>
+            <span>Code + public link sharing</span>
+        </div>
+        <div class="trust-item">
+            <i class="fa-solid fa-hourglass-half"></i>
+            <span>Expiry and download limits</span>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="content-section">
+        <div class="section-heading">
+            <span class="eyebrow">How it works</span>
+            <h2>Three steps. No friction.</h2>
+            <p>
+                AeroSend keeps the flow fast and simple so the transfer experience feels instant,
+                clean, and obvious from the first click.
+            </p>
+        </div>
+
+        <div class="feature-grid three-grid">
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <h3>Upload</h3>
+                <p>Drag, drop, and start your transfer with a clean upload flow and live progress.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </div>
+                <h3>Share</h3>
+                <p>Send a code or public link, add a password, and control access your way.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-download"></i>
+                </div>
+                <h3>Download</h3>
+                <p>Recipients use the code or link, authenticate if needed, and get the file fast.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- SPEED -->
+    <section id="speed" class="content-section split-section">
+        <div class="split-left reveal">
+            <span class="eyebrow">Built for speed</span>
+            <h2>Transfers should feel immediate, even when files are large.</h2>
+            <p>
+                AeroSend is being shaped around progress-first UX, large file readiness, and a
+                handoff flow that removes friction. The goal is simple: make every transfer feel
+                smoother, faster, and more premium.
+            </p>
+
+            <div class="bullet-stack">
+                <div class="bullet-item">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Fast-feeling upload flow with live progress</span>
+                </div>
+                <div class="bullet-item">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Future-ready for chunked and resumable large uploads</span>
+                </div>
+                <div class="bullet-item">
+                    <i class="fa-solid fa-server"></i>
+                    <span>Optimized for stronger backend architecture over time</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="split-right reveal">
+            <div class="visual-card speed-visual">
+                <div class="speed-line speed-line-1"></div>
+                <div class="speed-line speed-line-2"></div>
+                <div class="speed-line speed-line-3"></div>
+
+                <div class="speed-center-card">
+                    <span class="visual-label">Transfer engine</span>
+                    <h3>Large-file ready</h3>
+                    <p>Fast upload states, clean handoff, premium motion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="security" class="content-section">
+        <div class="section-heading">
+            <span class="eyebrow">Security &amp; control</span>
+            <h2>Share confidently with access rules built in.</h2>
+            <p>
+                Secure transfer isn’t just encryption talk — it’s practical control over who can
+                access what, when, and how many times.
+            </p>
+        </div>
+
+        <div class="feature-grid four-grid">
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3>Password protection</h3>
+                <p>Add an optional password before anyone can download the file.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-hashtag"></i>
+                </div>
+                <h3>Private access codes</h3>
+                <p>Generate a transfer code that can be shared directly and used instantly.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-repeat"></i>
+                </div>
+                <h3>Download limits</h3>
+                <p>Control how many times a transfer can be accessed before it expires.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <h3>Expiry control</h3>
+                <p>Keep files temporary and reduce the lifetime of shared access.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="content-section story-section">
+        <div class="section-heading narrow">
+            <span class="eyebrow">Why AeroSend feels different</span>
+            <h2>More product. Less clutter.</h2>
+            <p>
+                The design direction is focused on clarity, premium motion, and a transfer flow
+                that feels engineered rather than stitched together.
+            </p>
+        </div>
+
+        <div class="story-stack">
+            <article class="story-card reveal">
+                <div class="story-text">
+                    <span>01</span>
+                    <h3>Simple to start</h3>
+                    <p>
+                        The first screen should tell you exactly what to do: upload, share, and move on.
+                    </p>
+                </div>
+                <div class="story-visual visual-soft">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </article>
+
+            <article class="story-card reveal">
+                <div class="story-text">
+                    <span>02</span>
+                    <h3>Built for big transfers</h3>
+                    <p>
+                        AeroSend is being shaped around large file readiness so it scales beyond
+                        tiny demo uploads and toward real file handoff use cases.
+                    </p>
+                </div>
+                <div class="story-visual visual-soft">
+                    <i class="fa-solid fa-box-archive"></i>
+                </div>
+            </article>
+
+            <article class="story-card reveal">
+                <div class="story-text">
+                    <span>03</span>
+                    <h3>Designed to feel fast</h3>
+                    <p>
+                        Speed is not only backend performance — it is also progress visibility,
+                        reduced friction, and clean decisions in the UI.
+                    </p>
+                </div>
+                <div class="story-visual visual-soft">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta reveal">
+        <span class="eyebrow">Start your first transfer</span>
+        <h2>Fast sharing. Clean flow. Better control.</h2>
+        <p>
+            AeroSend is being built to make large file transfers feel premium, modern, and effortless.
+        </p>
+        <a href="#transfer-app" class="btn btn-primary">Launch transfer panel</a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-brand">
+        <div class="brand-logo small-logo logo-image-box">
+            <img src="/logo.png" alt="AeroSend Logo">
+        </div>
+        <div>
+            <strong>AeroSend</strong>
+            <p>Secure modern file transfer</p>
+        </div>
+    </div>
+
+    <div class="footer-links">
+        <a href="#how">How it works</a>
+        <a href="#speed">Speed</a>
+        <a href="#security">Security</a>
+    </div>
+</footer>
+
+<!-- ERROR MODAL -->
+<div id="errorModal" class="modal">
+    <div class="modal-box">
+        <span onclick="closeModal()" class="close">✖</span>
+        <h3>❌ Error</h3>
+        <p id="errorMessage">Something went wrong</p>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script>
+    const form = document.getElementById("uploadForm");
+    const dropArea = document.getElementById("dropArea");
+    const fileInput = document.querySelector('input[type="file"][name="file"]');
+    const fileNamePreview = document.getElementById("fileNamePreview");
+
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            tabButtons.forEach(btn => btn.classList.remove("active"));
+            tabContents.forEach(tab => tab.classList.remove("active"));
+
+            button.classList.add("active");
+            document.getElementById(button.dataset.tab).classList.add("active");
+        });
+    });
+
+    fileInput.addEventListener("change", () => {
+        if (fileInput.files.length > 0) {
+            fileNamePreview.innerText = fileInput.files[0].name;
+        } else {
+            fileNamePreview.innerText = "No file selected";
+        }
+    });
+
+    dropArea.addEventListener("click", () => {
+        fileInput.click();
+    });
+
+    dropArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropArea.classList.add("dragover");
+    });
+
+    dropArea.addEventListener("dragleave", () => {
+        dropArea.classList.remove("dragover");
+    });
+
+    dropArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropArea.classList.remove("dragover");
+
+        if (e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files;
+            fileNamePreview.innerText = fileInput.files[0].name;
+        }
+    });
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const progressSection = document.getElementById("progressSection");
+        const progressBar = document.getElementById("progressBar");
+        const progressText = document.getElementById("progressText");
+        const progressSize = document.getElementById("progressSize");
+
+        const formData = new FormData(form);
+
+        progressSection.style.display = "block";
+        progressBar.style.width = "0%";
+        progressText.innerText = "0%";
+        progressSize.innerText = "0 MB / 0 MB";
+
+        try {
+            const text = await new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                xhr.open("POST", "/transfers");
+
+                xhr.upload.onprogress = function (e) {
+                    if (e.lengthComputable) {
+                        const percent = Math.round((e.loaded / e.total) * 100);
+                        progressBar.style.width = percent + "%";
+                        progressText.innerText = percent + "%";
+
+                        const loadedMB = (e.loaded / (1024 * 1024)).toFixed(2);
+                        const totalMB = (e.total / (1024 * 1024)).toFixed(2);
+
+                        progressSize.innerText = loadedMB + " MB / " + totalMB + " MB";
+                    }
+                };
+
+                xhr.onload = function () {
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        resolve(xhr.responseText);
+                    } else {
+                        reject("Upload failed");
+                    }
+                };
+
+                xhr.onerror = function () {
+                    reject("Upload failed");
+                };
+
+                xhr.send(formData);
+            });
+
+            let code = "";
+            let saved = "";
+
+            const parts = text.split("|");
+
+            if (parts.length === 2) {
+                saved = parts[0].replace("Saved as:", "").trim();
+                code = parts[1].replace("Code:", "").trim();
+            }
+
+            const box = document.getElementById("resultBox");
+            box.style.display = "block";
+
+            const passwordValue = document.getElementById("passwordInput").value.trim();
+            const maxDownloadsValue = document.getElementById("maxDownloadsSelect").value;
+
+            const publicLink = passwordValue
+                ? window.location.origin + "/download/" + code + "?password=" + encodeURIComponent(passwordValue)
+                : window.location.origin + "/download/" + code;
+
+            box.innerHTML = `
+                <div class="result-head">
+                    <div>
+                        <h3>Upload successful</h3>
+                        <p>Your transfer is ready to share.</p>
+                    </div>
+                    <span class="result-badge">Ready</span>
+                </div>
+
+                <div class="result-grid">
+                    <div class="result-block">
+                        <label>Transfer code</label>
+                        <div class="copy-row">
+                            <span id="generatedCode">${code}</span>
+                            <button type="button" class="copy-btn" onclick="copyCode()">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="result-block">
+                        <label>Stored file</label>
+                        <p>${saved}</p>
+                    </div>
+
+                    <div class="result-block">
+                        <label>Password</label>
+                        <p>${passwordValue ? passwordValue : "No password"}</p>
+                    </div>
+
+                    <div class="result-block">
+                        <label>Max downloads</label>
+                        <p>${maxDownloadsValue}</p>
+                    </div>
+                </div>
+
+                <div class="result-block link-block">
+                    <label>Public link</label>
+                    <div class="copy-row">
+                        <span id="shareLink">${publicLink}</span>
+                        <button type="button" class="copy-btn" onclick="copyLink()">Copy</button>
+                    </div>
+                </div>
+            `;
+
+            showToast("Transfer created successfully");
+        } catch (err) {
+            showError("Upload failed");
+        }
+    });
+
+    async function goToDownload() {
+        const code = document.getElementById("downloadCode").value;
+        const password = document.getElementById("downloadPassword").value.trim();
+
+        let url = "/download/" + code;
+
+        if (password) {
+            url += "?password=" + encodeURIComponent(password);
+        }
+
+        try {
+            const res = await fetch(url);
+
+            if (!res.ok) {
+                const text = await res.text();
+                showError(text);
+                return;
+            }
+
+            const blob = await res.blob();
+            const link = document.createElement("a");
+            link.href = window.URL.createObjectURL(blob);
+
+            const disposition = res.headers.get("Content-Disposition");
+            let fileName = "download";
+
+            if (disposition && disposition.includes("filename=")) {
+                fileName = disposition.split("filename=")[1].replace(/"/g, "");
+            }
+
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            showToast("Download started");
+        } catch (err) {
+            showError("Something went wrong");
+        }
+    }
+
+    function goToInfo() {
+        const code = document.getElementById("infoCode").value;
+        window.location = "/info/" + code;
+    }
+
+    function copyCode() {
+        const codeText = document.getElementById("generatedCode").innerText;
+        navigator.clipboard.writeText(codeText);
+        showToast("Code copied");
+    }
+
+    function copyLink() {
+        const link = document.getElementById("shareLink").innerText;
+        navigator.clipboard.writeText(link);
+        showToast("Link copied");
+    }
+
+    function showError(message) {
+        document.getElementById("errorMessage").innerText = message;
+        document.getElementById("errorModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("errorModal").style.display = "none";
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.innerText = message;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2200);
+    }
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("revealed");
+            }
+        });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

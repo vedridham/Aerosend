@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: aerosend-postgres
+    environment:
+      POSTGRES_DB: aerosend
+      POSTGRES_USER: aerosend
+      POSTGRES_PASSWORD: aerosend123
+      TZ: Asia/Kolkata
+    ports:
+      - "15432:5432"
+    volumes:
+      - aerosend_pgdata:/var/lib/postgresql/data
+    command: ["postgres", "-c", "timezone=Asia/Kolkata"]
+
+volumes:
+  aerosend_pgdata:
